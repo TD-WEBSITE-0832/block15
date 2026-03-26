@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+        url("https://wallpapercrafter.com/desktop/9900-car-sports-car-sunset-night-4k.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.block1 {
+    display: flex;
+    flex-wrap: wrap;   /* Endi faqat .block1 ichidagi elementlar joyidan oshsa, pastga tushadi */
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.card1 {
+    display: flex;
+    flex-wrap: wrap;   /* Bu joyda to‘g‘ri ishlaydi */
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid red;
+    max-width: 900px;
+    width: 100%;
+    border-radius: 20px;
+    margin: 10px auto;
+    padding: 10px;
+}
+.card1 .ph1 {
+    width: 100px;
+    height: 40px;
+    margin-right: 20px;
+    border-radius: 10px;
+}
+
+.tx1 {
+    font-size: 20px;
+    margin: 0 20px;
+}
+
+.ser1, .ser2, .ser3 {
+    text-decoration: none;
+    color: black;
+    margin: 0 10px;
+}
+
+.bt1, .bt2 {
+    background: none;
+    border: none;
+    margin-left: auto;
+    height: 30px;
+    width: 90px;
+    border-radius: 20px;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.bt1:hover, .bt2:hover {
+    color: blue;
+    border: 1.5px solid yellow;
+}
+
+
+@media (max-width: 768px) {
+    .card1 {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .tx1 {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    .ser1, .ser2, .ser3 {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .bt1, .bt2 {
+        width: 100%;
+        max-width: 200px;
+        margin: 5px 0;
+    }
+}

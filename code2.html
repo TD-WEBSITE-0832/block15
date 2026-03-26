@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZOMBIE SURVIVAL 2D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0000 0%, #330000 100%);
+            font-family: 'Arial', sans-serif;
+            color: white;
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 10px;
+            color: #FF0000;
+            text-shadow: 0 0 20px #FF0000;
+            font-size: 32px;
+        }
+        .game-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        canvas {
+            border: 4px solid #FF0000;
+            background: #0a0a0a;
+            display: block;
+            cursor: crosshair;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+        }
+        .hud {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            border: 2px solid #FF0000;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            gap: 15px;
+            font-size: 14px;
+        }
+        .hud-item {
+            background: #1a1a1a;
+            padding: 10px;
+            border: 1px solid #FF0000;
+            border-radius: 3px;
+        }
+        .hud-label {
+            color: #FF0000;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .hud-value {
+            color: #00FF00;
+            font-size: 16px;
+            margin-top: 3px;
+        }
+        .shop-button {
+            background: #FF0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .shop-button:hover {
+            background: #CC0000;
+        }
+        .menu-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .nav-button {
+            background: #FFD700;
+            color: #1a0000;
+            border: 2px solid #FF0000;
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .nav-button:hover {
+            background: #FFA500;
+        }
+        .controls {
+            text-align: left;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 3px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #999;
+        }
+        .controls h3 {
+            color: #FF0000;
+            margin-bottom: 5px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .modal-content {
+            background: #1a1a1a;
+            margin: 10% auto;
+            padding: 30px;
+            border: 3px solid #FF0000;
+            width: 500px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .shop-item {
+            background: #2a2a2a;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #FF0000;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .shop-item:hover {
+            background: #3a3a3a;
+        }
+        .shop-item button {
+            background: #00FF00;
+            color: black;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .close {
+            color: #FF0000;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧟 ZOMBIE SURVIVAL 🧟</h1>
+        <div class="menu-buttons">
+            <button class="nav-button" onclick="location.href='code.html'">⚔️ WWII MODE</button>
+        </div>
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="1000" height="700"></canvas>
+        </div>
+        <div class="hud">
+            <div class="hud-item">
+                <div class="hud-label">MONEY</div>
+                <div class="hud-value">$<span id="money">0</span></div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">AMMO</div>
+                <div class="hud-value"><span id="ammo">30</span>/<span id="maxAmmo">30</span></div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">HEALTH</div>
+                <div class="hud-value"><span id="health">100</span> HP</div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">KILLS</div>
+                <div class="hud-value"><span id="kills">0</span></div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">WAVE</div>
+                <div class="hud-value"><span id="wave">1</span></div>
+            </div>
+        </div>
+        <div>
+            <button class="shop-button" onclick="toggleShop()">🛒 SHOP (S) - Press 1-7 for Weapons</button>
+        </div>
+        <div class="controls">
+            <h3>🎮 CONTROLS:</h3>
+            <p>W/A/S/D - Move | Click - Shoot | R - Reload</p>
+            <p>S - Open Shop (Buy Weapons/Ammo/Health)</p>
+            <p>Earn $10,000 per zombie kill | Buy upgrades with money</p>
+        </div>
+    </div>
+
+    <div id="shopModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleShop()">&times;</span>
+            <h2 style="color: #FF0000; margin-bottom: 20px;">⚔️ ARMORY SHOP</h2>
+            <div id="shopItems"></div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Image loading
+        const images = {
+            player: new Image(),
+            sniper: new Image(),
+            auto: new Image(),
+            m249: new Image(),
+            shotgun: new Image(),
+            deagle: new Image(),
+            ar10: new Image()
+        };
+
+        images.player.src = 'https://w7.pngwing.com/pngs/191/625/png-transparent-pixel-art-yume-nikki-cs-go-counter-terrorist-angle-video-game-pixelation-thumbnail.png';
+        images.sniper.src = 'https://www.pngfind.com/pngs/m/673-6734169_cs-go-awp-png-csgo-awp-custom-skins.png';
+        images.auto.src = 'https://www.pngfind.com/pngs/m/678-6784289_skins-cs-go-png-transparent-png.png';
+        images.m249.src = 'https://w7.pngwing.com/pngs/929/402/png-transparent-rust-weapon-firearm-m249-light-machine-gun-machine-gun-assault-rifle-machine-gun-airsoft.png';
+        images.shotgun.src = 'https://w7.pngwing.com/pngs/852/547/png-transparent-sauer-sohn-shotgun-artemis-hunting-weapon-shot-gun-assault-rifle-ammunition-weapon.png';
+        images.deagle.src = 'https://w7.pngwing.com/pngs/70/916/png-transparent-crossfire-counter-strike-weapon-imi-desert-eagle-firearm-counter-strike-ak47-handgun-airsoft.png';
+        images.ar10.src = 'https://w7.pngwing.com/pngs/896/53/png-transparent-black-assault-rifle-firearm-machine-gun-bullet-machine-gun-assault-rifle-weapon-rifle.png';
+
+        // Game variables
+        let money = 0;
+        let health = 100;
+        let kills = 0;
+        let level = 1;
+        let gameRunning = true;
+        let ammo = 30;
+        let maxAmmo = 30;
+        let baseDamage = 10;
+        let damage = 10;
+        let fireRate = 1;
+        let lastShotTime = 0;
+        let zombiesKilledInWave = 0;
+        let currentWeapon = 'auto'; // 'auto' or 'sniper'
+        const MAX_LEVEL = 99999;
+
+        // Weapon stats
+        const weapons = {
+            auto: {
+                name: 'Automatic Rifle',
+                damage: 10,
+                fireRate: 1,
+                ammo: 30,
+                fireRateBoost: 0.1,
+                damageBoost: 2
+            },
+            sniper: {
+                name: 'AWP Sniper',
+                damage: 50,
+                fireRate: 0.4,
+                ammo: 10,
+                fireRateBoost: 0.05,
+                damageBoost: 5
+            },
+            m249: {
+                name: 'M249 LMG',
+                damage: 8,
+                fireRate: 1.5,
+                ammo: 100,
+                fireRateBoost: 0.15,
+                damageBoost: 1.5
+            },
+            shotgun: {
+                name: 'Combat Shotgun',
+                damage: 60,
+                fireRate: 0.5,
+                ammo: 2,
+                fireRateBoost: 0.08,
+                damageBoost: 8
+            },
+            pistol: {
+                name: 'Tactical Pistol',
+                damage: 5,
+                fireRate: 2,
+                ammo: 15,
+                fireRateBoost: 0.2,
+                damageBoost: 0.8
+            },
+            deagle: {
+                name: 'Desert Eagle (7mm)',
+                damage: 75,
+                fireRate: 1,
+                ammo: 7,
+                fireRateBoost: 0.12,
+                damageBoost: 10
+            },
+            ar10: {
+                name: 'AR-10 Sniper (10mm)',
+                damage: 85,
+                fireRate: 0.7,
+                ammo: 10,
+                fireRateBoost: 0.08,
+                damageBoost: 12
+            }
+        };
+
+        // Player
+        const player = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            width: 40,
+            height: 40,
+            speed: 3.5,
+            vx: 0,
+            vy: 0,
+            angle: 0
+        };
+
+        // Mouse position
+        let mouseX = canvas.width / 2;
+        let mouseY = canvas.height / 2;
+        let isMouseDown = false;
+
+        // Keys pressed
+        const keys = {};
+
+        // Bullets array
+        let bullets = [];
+        let zombies = [];
+
+        // Shop items
+        const shopItems = [
+            { name: 'Ammo Pack', cost: 1000, type: 'ammo', value: 30 },
+            { name: 'Health Pack (+50)', cost: 800, type: 'health', value: 50 },
+            { name: 'Max Health (+50)', cost: 3000, type: 'maxHealth', value: 50 }
+        ];
+
+        let maxHealth = 100;
+
+        // Zombie class
+        class Zombie {
+            constructor() {
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 250;
+                this.x = canvas.width / 2 + Math.cos(angle) * distance;
+                this.y = canvas.height / 2 + Math.sin(angle) * distance;
+                
+                // Zombies get bigger and stronger with level
+                this.size = 1 + (level / 100);
+                this.width = 20 * this.size;
+                this.height = 20 * this.size;
+                this.speed = 0.8 + (level / 400);
+                this.health = (30 + level * 5) * this.size;
+                this.maxHealth = this.health;
+                this.angle = 0;
+                this.vx = 0;
+                this.vy = 0;
+                this.isBoss = false;
+            }
+
+            update() {
+                const dx = player.x - this.x;
+                const dy = player.y - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                
+                if (dist > 0) {
+                    this.vx = (dx / dist) * this.speed;
+                    this.vy = (dy / dist) * this.speed;
+                    this.angle = Math.atan2(dy, dx);
+                }
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0) this.x = 0;
+                if (this.x > canvas.width) this.x = canvas.width;
+                if (this.y < 0) this.y = 0;
+                if (this.y > canvas.height) this.y = canvas.height;
+            }
+
+            draw() {
+                // Zombie body (larger and more visible)
+                ctx.fillStyle = '#336633';
+                ctx.fillRect(this.x - this.width / 2, this.y - this.height / 2, this.width, this.height);
+                
+                // Zombie torso (darker shade)
+                ctx.fillStyle = '#224422';
+                ctx.fillRect(this.x - this.width / 3, this.y - this.height / 4, this.width * 2/3, this.height / 2);
+                
+                // Zombie head
+                ctx.fillStyle = '#558833';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y - this.height / 3, this.width / 3, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Zombie mouth (open)
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(this.x - this.width / 5, this.y - this.height / 5, this.width / 2.5, this.height / 8);
+                
+                // Left eye
+                ctx.fillStyle = '#FFFF00';
+                ctx.beginPath();
+                ctx.arc(this.x - this.width / 8, this.y - this.height / 3.5, this.width / 8, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Right eye
+                ctx.beginPath();
+                ctx.arc(this.x + this.width / 8, this.y - this.height / 3.5, this.width / 8, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pupils (red)
+                ctx.fillStyle = '#FF0000';
+                ctx.beginPath();
+                ctx.arc(this.x - this.width / 8, this.y - this.height / 3.5, this.width / 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(this.x + this.width / 8, this.y - this.height / 3.5, this.width / 16, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Arms
+                ctx.fillStyle = '#446633';
+                ctx.fillRect(this.x - this.width / 1.5, this.y - this.height / 8, this.width / 3, this.height / 4);
+                ctx.fillRect(this.x + this.width / 1.5 - this.width / 3, this.y - this.height / 8, this.width / 3, this.height / 4);
+
+                // Health bar (larger)
+                ctx.fillStyle = '#333';
+                ctx.fillRect(this.x - this.width / 2, this.y - this.height / 2 - 15, this.width, 8);
+                ctx.fillStyle = this.health > this.maxHealth / 2 ? '#00FF00' : '#FF6600';
+                ctx.fillRect(this.x - this.width / 2, this.y - this.height / 2 - 15, (this.health / this.maxHealth) * this.width, 8);
+
+                // Level indicator
+                ctx.fillStyle = '#FFFF00';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('LV' + level, this.x, this.y + this.height / 2 + 15);
+            }
+        }
+
+        // Boss Zombie class
+        class BossZombie extends Zombie {
+            constructor() {
+                super();
+                this.isBoss = true;
+                this.size = 3 + (level / 50);
+                this.width = 20 * this.size;
+                this.height = 20 * this.size;
+                this.speed = 1.2 + (level / 250);
+                this.health = (500 + level * 50) * this.size;
+                this.maxHealth = this.health;
+                this.x = canvas.width / 2 + 300;
+                this.y = canvas.height / 2;
+            }
+
+            draw() {
+                // Boss zombie body (HUGE)
+                ctx.fillStyle = '#663333';
+                ctx.fillRect(this.x - this.width / 2, this.y - this.height / 2, this.width, this.height);
+                
+                // Boss torso (darker)
+                ctx.fillStyle = '#442222';
+                ctx.fillRect(this.x - this.width / 3, this.y - this.height / 4, this.width * 2/3, this.height / 2);
+                
+                // Boss head (much larger)
+                ctx.fillStyle = '#885555';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y - this.height / 3, this.width / 2.5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Boss mouth (huge open mouth)
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(this.x - this.width / 4, this.y - this.height / 5, this.width / 2, this.height / 6);
+                
+                // Left eye (GLOWING)
+                ctx.fillStyle = '#FF6600';
+                ctx.beginPath();
+                ctx.arc(this.x - this.width / 6, this.y - this.height / 3, this.width / 6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Right eye (GLOWING)
+                ctx.beginPath();
+                ctx.arc(this.x + this.width / 6, this.y - this.height / 3, this.width / 6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pupils (intense red)
+                ctx.fillStyle = '#FF0000';
+                ctx.beginPath();
+                ctx.arc(this.x - this.width / 6, this.y - this.height / 3, this.width / 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(this.x + this.width / 6, this.y - this.height / 3, this.width / 12, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Arms (thick)
+                ctx.fillStyle = '#553333';
+                ctx.fillRect(this.x - this.width / 1.3, this.y - this.height / 6, this.width / 2.5, this.height / 3);
+                ctx.fillRect(this.x + this.width / 1.3 - this.width / 2.5, this.y - this.height / 6, this.width / 2.5, this.height / 3);
+
+                // Health bar (LARGE)
+                ctx.fillStyle = '#333';
+                ctx.fillRect(this.x - this.width / 2, this.y - this.height / 2 - 25, this.width, 15);
+                ctx.fillStyle = '#FF0000';
+                ctx.fillRect(this.x - this.width / 2, this.y - this.height / 2 - 25, (this.health / this.maxHealth) * this.width, 15);
+
+                // Boss indicator
+                ctx.fillStyle = '#FF6600';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('⚔ BOSS ⚔', this.x, this.y + this.height / 2 + 20);
+            }
+        }
+
+        // Bullet class
+        class Bullet {
+            constructor(x, y, angle, dmg) {
+                this.x = x;
+                this.y = y;
+                this.vx = Math.cos(angle) * 12;
+                this.vy = Math.sin(angle) * 12;
+                this.width = 6;
+                this.height = 6;
+                this.damage = dmg;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+            }
+
+            draw() {
+                ctx.fillStyle = currentWeapon === 'sniper' ? '#FF6600' : '#FFFF00';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            isOutOfBounds() {
+                return this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height;
+            }
+        }
+
+        // Spawn zombies
+        function spawnZombies() {
+            const baseZombies = 2 + Math.floor(level / 15);
+            
+            while (zombies.length < baseZombies) {
+                zombies.push(new Zombie());
+            }
+
+            // Spawn boss every 5 levels
+            if (level > 0 && level % 5 === 0 && !zombies.some(z => z.isBoss)) {
+                zombies.push(new BossZombie());
+                // Spawn full wave when boss appears
+                for (let i = 0; i < 5 + Math.floor(level / 10); i++) {
+                    zombies.push(new Zombie());
+                }
+            }
+        }
+
+        // Update damage and fire rate based on level
+        function updateWeaponStats() {
+            const weaponData = weapons[currentWeapon];
+            damage = weaponData.damage + (level * weaponData.damageBoost);
+            fireRate = weaponData.fireRate + (level * weaponData.fireRateBoost);
+            maxAmmo = weaponData.ammo + Math.floor(level / 5);
+            if (ammo > maxAmmo) ammo = maxAmmo;
+        }
+
+        // Shop toggle
+        function toggleShop() {
+            const modal = document.getElementById('shopModal');
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'block';
+                renderShop();
+            }
+        }
+
+        // Render shop items
+        function renderShop() {
+            const shopItems_list = document.getElementById('shopItems');
+            shopItems_list.innerHTML = '<h3 style="color: #00FF00; margin-bottom: 15px;">⚔️ WEAPONS (Press 1-7)</h3>';
+            
+            // Weapon selection
+            const weaponList = ['auto', 'sniper', 'm249', 'shotgun', 'pistol', 'deagle', 'ar10'];
+            weaponList.forEach((weaponKey, idx) => {
+                const weapon = weapons[weaponKey];
+                const dmg = weapon.damage + (level * weapon.damageBoost);
+                const fire = (weapon.fireRate + (level * weapon.fireRateBoost)).toFixed(2);
+                const keyNum = idx + 1;
+                shopItems_list.innerHTML += `
+                    <div class="shop-item" style="cursor: default;">
+                        <div>
+                            <strong>${keyNum}. ${weapon.name}</strong><br>
+                            <span style="color: #999;">DMG: ${Math.floor(dmg)} | Fire: ${fire} | Ammo: ${weapon.ammo}</span>
+                        </div>
+                        <button onclick="switchWeapon('${weaponKey}')" style="background: ${currentWeapon === weaponKey ? '#00FF00' : '#666'}; color: black;">SELECT</button>
+                    </div>
+                `;
+            });
+
+            shopItems_list.innerHTML += '<h3 style="color: #00FF00; margin-top: 20px; margin-bottom: 15px;">🛍️ ITEMS</h3>';
+            
+            shopItems.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'shop-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <span style="color: #999;">Cost: $${item.cost}</span>
+                    </div>
+                    <button onclick="buyItem(${index})">BUY</button>
+                `;
+                shopItems_list.appendChild(div);
+            });
+        }
+
+        // Switch weapon
+        function switchWeapon(weaponName) {
+            currentWeapon = weaponName;
+            ammo = weapons[weaponName].ammo;
+            updateWeaponStats();
+            updateHUD();
+        }
+
+        // Buy item
+        function buyItem(index) {
+            const item = shopItems[index];
+            if (money >= item.cost) {
+                money -= item.cost;
+                
+                if (item.type === 'ammo') {
+                    ammo += item.value;
+                    if (ammo > maxAmmo + 60) ammo = maxAmmo + 60;
+                } else if (item.type === 'health') {
+                    health += item.value;
+                    if (health > maxHealth) health = maxHealth;
+                } else if (item.type === 'maxHealth') {
+                    maxHealth += item.value;
+                    health = maxHealth;
+                }
+                
+                updateHUD();
+            } else {
+                alert('Not enough money!');
+            }
+        }
+
+        // Update HUD
+        function updateHUD() {
+            document.getElementById('money').textContent = money;
+            document.getElementById('ammo').textContent = ammo;
+            document.getElementById('maxAmmo').textContent = maxAmmo;
+            document.getElementById('health').textContent = Math.floor(health);
+            document.getElementById('kills').textContent = kills;
+            document.getElementById('wave').textContent = level;
+        }
+
+        // Update game
+        function update() {
+            if (!gameRunning) return;
+
+            // Player movement
+            player.vx = 0;
+            player.vy = 0;
+
+            if (keys['w'] || keys['W']) player.vy -= player.speed;
+            if (keys['s'] || keys['S']) player.vy += player.speed;
+            if (keys['a'] || keys['A']) player.vx -= player.speed;
+            if (keys['d'] || keys['D']) player.vx += player.speed;
+
+            if (keys['r'] || keys['R']) {
+                ammo = weapons[currentWeapon].ammo + Math.floor(level / 5);
+            }
+
+            player.x += player.vx;
+            player.y += player.vy;
+
+            if (player.x < player.width) player.x = player.width;
+            if (player.x > canvas.width - player.width) player.x = canvas.width - player.width;
+            if (player.y < player.height) player.y = player.height;
+            if (player.y > canvas.height - player.height) player.y = canvas.height - player.height;
+
+            const dx = mouseX - player.x;
+            const dy = mouseY - player.y;
+            player.angle = Math.atan2(dy, dx);
+
+            // Continuous shooting - smooth and responsive
+            if (isMouseDown && gameRunning) {
+                const now = Date.now();
+                const fireDelay = 80 / fireRate;
+                if (now - lastShotTime > fireDelay) {
+                    if (ammo > 0) {
+                        bullets.push(new Bullet(player.x, player.y, player.angle, damage));
+                        ammo--;
+                        lastShotTime = now;
+                    }
+                }
+            }
+
+            // Update bullets
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                bullets[i].update();
+
+                if (bullets[i].isOutOfBounds()) {
+                    bullets.splice(i, 1);
+                    continue;
+                }
+
+                for (let j = zombies.length - 1; j >= 0; j--) {
+                    const bullet = bullets[i];
+                    const zombie = zombies[j];
+                    const dist = Math.sqrt((bullet.x - zombie.x) ** 2 + (bullet.y - zombie.y) ** 2);
+
+                    if (dist < zombie.width / 2 + bullet.width) {
+                        zombie.health -= bullet.damage;
+                        bullets.splice(i, 1);
+
+                        if (zombie.health <= 0) {
+                            zombies.splice(j, 1);
+                            const isBoss = zombie.isBoss;
+                            const reward = isBoss ? 1000000 * (1 + level * 0.5) : 50000 * (1 + level * 0.5);
+                            money += reward;
+                            kills++;
+                            zombiesKilledInWave++;
+                            
+                            if (zombiesKilledInWave >= 10 && level < MAX_LEVEL) {
+                                level++;
+                                zombiesKilledInWave = 0;
+                                updateWeaponStats();
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+
+            // Update zombies
+            for (let zombie of zombies) {
+                zombie.update();
+
+                const px = player.x - player.width / 2;
+                const py = player.y - player.height / 2;
+                const zx = zombie.x - zombie.width / 2;
+                const zy = zombie.y - zombie.height / 2;
+
+                if (px < zx + zombie.width &&
+                    px + player.width > zx &&
+                    py < zy + zombie.height &&
+                    py + player.height > zy) {
+                    
+                    health -= (0.5 + level * 0.01);
+                    if (health <= 0) {
+                        gameRunning = false;
+                    }
+                }
+            }
+
+            spawnZombies();
+            updateHUD();
+        }
+
+        // Draw game
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw grid
+            ctx.strokeStyle = 'rgba(100, 0, 0, 0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 60) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += 60) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+            // Draw bullets
+            for (let bullet of bullets) {
+                bullet.draw();
+            }
+
+            // Draw zombies
+            for (let zombie of zombies) {
+                zombie.draw();
+            }
+
+            // Draw player (try to use image, fallback to shape)
+            ctx.save();
+            ctx.translate(player.x, player.y);
+            ctx.rotate(player.angle);
+            
+            if (images.player.complete) {
+                ctx.drawImage(images.player, -player.width / 2, -player.height / 2, player.width, player.height);
+            } else {
+                ctx.fillStyle = '#0099FF';
+                ctx.fillRect(-player.width / 2, -player.height / 2, player.width, player.height);
+            }
+            ctx.restore();
+
+            // Draw weapon indicator
+            const weaponImage = images[currentWeapon];
+            if (weaponImage && weaponImage.complete && weaponImage.naturalHeight !== 0) {
+                ctx.drawImage(weaponImage, 20, canvas.height - 80, 60, 60);
+            }
+
+            // Draw HUD info
+            ctx.fillStyle = '#FF0000';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('LEVEL: ' + level + '/' + MAX_LEVEL, 20, 35);
+            ctx.fillText('ZOMBIES: ' + zombies.length, 20, 60);
+            ctx.fillText('WEAPON: ' + weapons[currentWeapon].name + ' (Press 1-7)', 20, 85);
+            ctx.fillStyle = '#00FF00';
+            ctx.fillText('DMG: ' + Math.floor(damage * 10) / 10, 20, 110);
+
+            // Draw crosshair
+            ctx.strokeStyle = '#00FF00';
+            ctx.lineWidth = 2;
+            const crossSize = 15;
+            ctx.beginPath();
+            ctx.moveTo(mouseX - crossSize, mouseY);
+            ctx.lineTo(mouseX + crossSize, mouseY);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(mouseX, mouseY - crossSize);
+            ctx.lineTo(mouseX, mouseY + crossSize);
+            ctx.stroke();
+
+            // Draw center dot
+            ctx.fillStyle = '#FF0000';
+            ctx.beginPath();
+            ctx.arc(mouseX, mouseY, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (!gameRunning) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#FF0000';
+                ctx.font = 'bold 60px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 50);
+                ctx.font = 'bold 24px Arial';
+                ctx.fillStyle = '#00FF00';
+                ctx.fillText('Money: $' + money + ' | Kills: ' + kills + ' | Level: ' + level, canvas.width / 2, canvas.height / 2 + 30);
+                ctx.fillStyle = '#FFFF00';
+                ctx.font = '16px Arial';
+                ctx.fillText('PRESS F5 TO RESTART', canvas.width / 2, canvas.height / 2 + 80);
+            }
+        }
+
+        // Game loop
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Event listeners
+        document.addEventListener('keydown', (e) => {
+            keys[e.key] = true;
+            
+            // Only open shop on 'S' key press
+            if ((e.key === 's' || e.key === 'S') && gameRunning) {
+                const modal = document.getElementById('shopModal');
+                if (modal.style.display === 'none' || modal.style.display === '') {
+                    toggleShop();
+                }
+            }
+            
+            // Weapon selection (1-5)
+            if (e.key === '1') {
+                switchWeapon('auto');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+            
+            if (e.key === '2') {
+                switchWeapon('sniper');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+
+            if (e.key === '3') {
+                switchWeapon('m249');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+
+            if (e.key === '4') {
+                switchWeapon('shotgun');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+
+            if (e.key === '5') {
+                switchWeapon('pistol');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+
+            if (e.key === '6') {
+                switchWeapon('deagle');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+
+            if (e.key === '7') {
+                switchWeapon('ar10');
+                document.getElementById('shopModal').style.display = 'none';
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.key] = false;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+        });
+
+        canvas.addEventListener('mousedown', () => {
+            isMouseDown = true;
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            isMouseDown = false;
+        });
+
+        // Close shop on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('shopModal').style.display = 'none';
+            }
+        });
+
+        // Initialize weapon stats
+        updateWeaponStats();
+        spawnZombies();
+        updateHUD();
+        gameLoop();
+    </script>
+</body>
+</html>

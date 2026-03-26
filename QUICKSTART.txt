@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════════════════════
+    🚀 TEZKOR BOSHLASH (5 DAQIQA) 🚀
+═══════════════════════════════════════════════════════════════════════════════
+
+█ 1-QADAM: Python O'NATISH (30 SEKUND)
+───────────────────────────────────────
+Terminal oching va quyidagini yozing:
+
+PS> pip install -r c:\Card11\requirements.txt
+
+Expected: Successfully installed...
+
+
+█ 2-QADAM: Python SERVER'NI ISHGA TUSHIRISH (15 SEKUND)
+───────────────────────────────────────────────────
+PS> cd c:\Card11
+PS> python app.py
+
+Expected output:
+┌─────────────────────────────────────┐
+│ WARNING: This is a development ...  │
+│  * Running on http://localhost:5000 │
+│ Press CTRL+C to quit              │
+│ * Restarting with stat              │
+└─────────────────────────────────────┘
+
+
+█ 3-QADAM: BROWSER OCHISH (30 SEKUND)
+──────────────────────────────────────
+Chrome/Edge orqali oching:
+file:///c:/Card11/test-with-backend.html
+
+Yoki file managerdan double-click qiling:
+c:\Card11\test-with-backend.html
+
+
+█ 4-QADAM: O'YIN OYNANG (5 DAQIQA)
+──────────────────────────────────
+W A S D - Harakatlanish
+SPACE   - Tormoz
+V       - Kamera
+
+Poyga tugagach oyunchining nomini yozing va 
+"💾 Python-ga Saqlash" tugmasini bosing.
+
+✅ "Skor saqlandi! ID: 1" - Muvaffaqiyyat!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+MUAMMONI BARCHASINI O'TKANA OLISH:
+
+❌ "python: command not found"
+   ✅ Python o'rnatilmagan, https://python.org dan o'natish
+
+❌ "No module named flask"
+   ✅ pip install Flask Flask-CORS Flask-SQLAlchemy
+
+❌ "Port 5000 already in use"
+   ✅ Terminal yop: lsof -i :5000 | grep LISTEN | awk '{print $2}' | xargs kill
+
+❌ "CORS error in console"
+   ✅ Normal - server localhost da, tugatmang
+
+❌ "Cannot connect to server"
+   ✅ Terminal yopilgan bo'lishi mumkin, qayta oching va python app.py yozing
+
+═══════════════════════════════════════════════════════════════════════════════
+
+HOZIR QOYSAN TUSHUNAR:
+
+test.html              - 3D Oyun (Backend yo'q)
+test-with-backend.html - 3D Oyun + Python Database 
+app.py                 - Python Backend Server
+GameAPI.cs            - C# Backend Server (kelaning)
+requirements.txt      - Python Packages list
+
+═══════════════════════════════════════════════════════════════════════════════

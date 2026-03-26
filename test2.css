@@ -1,0 +1,305 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #0984e3;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+}
+
+.logo img {
+    width: 120px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: blue;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.sig11, .sig1 {
+    border: none;
+    background: none;
+    padding: 8px 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.sig11:hover, .sig1:hover {
+    border: 1.5px solid red;
+    color: red;
+}
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    padding: 80px 50px;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.bt {
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.bt:hover {
+    background-color: red;
+    color: white;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    margin: 80px 0;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-card img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.stat-card .number {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.stat-card .label {
+    font-size: 16px;
+}
+
+/* Features Section */
+.features-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 50px;
+    flex-wrap: wrap;
+}
+
+.features-img img {
+    width: 400px;
+    max-width: 100%;
+}
+
+.features-text h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.features-text p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.features-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.features-list li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 10px;
+}
+
+.features-list li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #2ecc71;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.pricing {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 80px 0;
+    flex-wrap: wrap;
+}
+
+.card-1, .card-2 {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+    transition: 0.5s;
+}
+
+.card-1:hover, .card-2:hover {
+    border: 2px solid red;
+}
+
+.card-1 img, .card-2 img {
+    width: 140px;
+    margin-bottom: 15px;
+}
+
+.card-1 ul, .card-2 ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.card-1 li, .card-2 li {
+    padding: 5px 0;
+    position: relative;
+    padding-left: 25px;
+}
+
+.card-1 li::before, .card-2 li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #2ecc71;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.price {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.price span {
+    font-size: 16px;
+}
+
+.bt2 {
+    padding: 8px 25px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.card-1 .bt2:hover, .card-2 .bt2:hover {
+    background-color: red;
+    color: white;
+}
+
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .features-section {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .auth-buttons {
+        gap: 10px;
+    }
+    .hero h1 {
+        font-size: 28px;
+    }
+    .hero p {
+        font-size: 14px;
+    }
+    .stats {
+        gap: 30px;
+    }
+    .pricing {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
